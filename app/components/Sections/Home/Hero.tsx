@@ -55,7 +55,7 @@ export function Hero({ mobileWorkMenuOpen = false }: HeroProps) {
 
       <h1
         aria-hidden={!mobileWorkMenuOpen}
-        className="title absolute left-[calc(50%-8.75rem)] top-[5vh] z-10 text-center text-2xl uppercase tracking-[0.4em] text-foreground/90"
+        className="title absolute left-[calc(50%-8.75rem)] top-[3vh] z-10 text-center text-2xl uppercase tracking-[0.4em] text-foreground/90"
       >
         {heroLetters.map(({ char, className }, index) => (
           <span

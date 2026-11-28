@@ -206,7 +206,7 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
 
                 return (
                   <div key={tab.key} className="bg-background ">
-                    <div className={`relative flex h-10 w-full items-center`}>
+                    <div className="relative flex h-10 w-full items-center">
                       <button
                         type="button"
                         onClick={() => {
@@ -216,9 +216,17 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
                           setActiveTab((current) => (current === tab.key ? null : tab.key));
                           setMobileMenuOpen(true);
                         }}
-                        className="flex h-full flex-1 border-b items-center pl-2 text-left text-xs tracking-[0.2em] text-foreground"
+                        className={`flex h-full w-full items-center border-b text-xs tracking-[0.2em] text-foreground ${
+                          mobileMenuOpen
+                            ? "justify-start pl-2 text-left"
+                            : "justify-center pl-0 text-center"
+                        }`}
                       >
-                        <span>{ mobileMenuOpen ? tab.label : "menu"}</span>
+                        {mobileMenuOpen ? (
+                          <span>{tab.label}</span>
+                        ) : (
+                          <span className="">more</span>
+                        )}
                       </button>
 
                       <button
@@ -238,7 +246,9 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
                           }
                           setMobileMenuOpen(true);
                         }}
-                        className="flex h-full w-[46px] items-center justify-end pr-4 text-right text-[18px] leading-none text-foreground"
+                        className={`absolute right-0 flex h-full items-center justify-end pr-4 text-right text-[18px] leading-none text-foreground ${
+                          mobileMenuOpen ? "w-11.5" : "pointer-events-none w-0"
+                        }`}
                       >
                         <span
                           className={` ${mobileMenuOpen ? 'block' : 'hidden'}  transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -260,7 +270,7 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
                         <div
                           className={`bg-background ${
                             tab.key === "work"
-                              ? "h-[calc(100svh-80px-17vh)]"
+                              ? "h-[calc(100svh-80px-13vh)]"
                               : ""
                           }`}
                         >
