@@ -236,7 +236,7 @@ export const PhotoModal: React.FC<PhotoModalProps> = ({
               </Button>
                         )}
             </div>
-          <div className="flex justify-center w-23 md:w-23 text-foreground z-100">
+          <div className="flex justify-center w-23 md:w-23 mb-1 text-foreground z-100">
             <Button onClick={onClose} size="md">
               ←
             </Button>
