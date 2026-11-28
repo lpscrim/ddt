@@ -21,7 +21,7 @@ export function Hero({ mobileWorkMenuOpen = false }: HeroProps) {
       <h1
         className={`title absolute z-10 uppercase tracking-[0.4em] text-foreground/90 transition-[left,top] duration-300 ease-out ${
           mobileWorkMenuOpen
-            ? "left-[calc(50%-8.75rem)] top-[calc(14svh-70px)] text-center text-2xl"
+            ? "left-[calc(50%-8.75rem)] top-[5vh] text-center text-2xl"
             : "left-6 top-[30vh] text-left text-lg sm:left-10 lg:left-12 lg:text-xl"
         }`}
       >

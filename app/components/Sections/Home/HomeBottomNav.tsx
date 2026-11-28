@@ -259,7 +259,9 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
                       <div className="overflow-hidden">
                         <div
                           className={`bg-background ${
-                            tab.key === "work" ? "h-[72svh]" : ""
+                            tab.key === "work"
+                              ? "h-[calc(100svh-80px-17vh)]"
+                              : ""
                           }`}
                         >
                           {renderMenuContent(tab)}
