@@ -190,7 +190,6 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
               }}
               className="flex h-8 w-full cursor-pointer items-center pl-2 text-left text-xs uppercase tracking-[0.2em] text-foreground"
             >
-              {mobileMenuOpen ? "Close" : "Menu"}
             </button>
           </div>
 
