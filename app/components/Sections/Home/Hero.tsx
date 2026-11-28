@@ -40,7 +40,7 @@ export function Hero({ mobileWorkMenuOpen = false }: HeroProps) {
         {heroLetters.map(({ char, className }, index) => (
           <span
             key={`closed-${index}`}
-            className={`${className} inline-block hero-letter transition-opacity duration-200 ease-out`}
+            className={`${className} inline-block  transition-opacity duration-200 ease-out`}
             style={{
               opacity: mobileWorkMenuOpen ? 0 : 1,
               transitionDelay: mobileWorkMenuOpen
@@ -60,7 +60,7 @@ export function Hero({ mobileWorkMenuOpen = false }: HeroProps) {
         {heroLetters.map(({ char, className }, index) => (
           <span
             key={`open-${index}`}
-            className={`${className} inline-block hero-letter transition-opacity duration-200 ease-out`}
+            className={`${className} inline-block  transition-opacity duration-200 ease-out`}
             style={{
               opacity: mobileWorkMenuOpen ? 1 : 0,
               transitionDelay: mobileWorkMenuOpen
