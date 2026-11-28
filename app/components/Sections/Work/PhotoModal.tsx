@@ -231,13 +231,13 @@ export const PhotoModal: React.FC<PhotoModalProps> = ({
         <div className="flex flex-row  w-30">
             <div className="flex justify-center w-21 -mr-4 text-foreground z-100">
               {isProject && text && (
-              <Button onClick={() => setTextOpen(!textOpen)} size="xs">
+              <Button onClick={() => setTextOpen(!textOpen)} size="sm">
                 i
               </Button>
                         )}
             </div>
           <div className="flex justify-center w-23 md:w-23 text-foreground z-100">
-            <Button onClick={onClose} size="sm">
+            <Button onClick={onClose} size="md">
               ←
             </Button>
           </div>
