@@ -232,20 +232,20 @@ export const PhotoModal: React.FC<PhotoModalProps> = ({
             <div className="flex justify-center w-21 -mr-4 text-foreground z-100">
               {isProject && text && (
               <Button onClick={() => setTextOpen(!textOpen)} size="xs">
-                Text
+                i
               </Button>
                         )}
             </div>
           <div className="flex justify-center w-23 md:w-23 text-foreground z-100">
-            <Button onClick={onClose} size="xs">
-              Back
+            <Button onClick={onClose} size="sm">
+              ←
             </Button>
           </div>
         </div>
       </div>
       {isProject && text && (
         <div
-          className={` flex w-full border-b border-muted z-90 py-4 bg-background items-center -translate-y-100 opacity-0 ${
+          className={` flex w-full border-b border-muted z-90 py-4 bg-background items-center  opacity-0 ${
             textOpen ? "translate-y-0 opacity-100" : ""
           }  transition-all duration-300 ease-in-out overflow-y-auto z-40`}
         >
