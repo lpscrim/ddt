@@ -4,6 +4,8 @@ Portfolio site for my own photography and visual art.
 
 **Live:** [daydreamteam.co.uk](https://daydreamteam.co.uk) · **Built:** March 2026 · Personal project
 
+**Case study:** [lewisscrimgeour.com/projects/daydreamteam](https://lewisscrimgeour.com/projects/daydreamteam)
+
 ## Features
 - Photo projects grouped by folder and stored in Vercel Blob (helpers in `lib/blob.ts`)
 - Swipeable photo modal
