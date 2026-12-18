@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",
-    "next": "16.3.0",
+    "next": "16.5.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-swipeable": "^7.0.2"
@@ -25,8 +25,13 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.1.1",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
+  },
+  "overrides": {
+    "@vercel/cli-config": {
+      "zod": "^4.6.6"
+    }
   }
 }
