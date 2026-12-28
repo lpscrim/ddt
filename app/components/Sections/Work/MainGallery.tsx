@@ -77,11 +77,11 @@ export function MainGallery({
 
   const currentProjectColumns = Math.min(
     5,
-    Math.max(1, getDefaultGridColumns("projects", screenWidth) + gridColumnOffsets.projects)
+    Math.max(2, getDefaultGridColumns("projects", screenWidth) + gridColumnOffsets.projects)
   );
   const currentPhotoColumns = Math.min(
     5,
-    Math.max(1, getDefaultGridColumns("photos", screenWidth) + gridColumnOffsets.photos)
+    Math.max(2, getDefaultGridColumns("photos", screenWidth) + gridColumnOffsets.photos)
   );
 
   return (
