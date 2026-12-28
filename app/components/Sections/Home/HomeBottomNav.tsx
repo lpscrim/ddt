@@ -224,7 +224,7 @@ export function HomeBottomNav({ projects, onWorkMenuOpenChange }: HomeBottomNavP
                         {mobileMenuOpen ? (
                           <span>{tab.label}</span>
                         ) : (
-                          <span className="">more</span>
+                          <span className="mb-1">more</span>
                         )}
                       </button>
 
