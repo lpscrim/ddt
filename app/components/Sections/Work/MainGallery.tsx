@@ -5,6 +5,8 @@ import { Card } from "../../UI/Layout/Card";
 
 const INITIAL_PHOTOS_TO_RENDER = 24;
 const PHOTOS_PAGE_SIZE = 24;
+const MIN_GRID_COLUMNS = 2;
+const MAX_GRID_COLUMNS = 5;
 const PROJECT_GRID_DEFAULTS = { base: 2, md: 3, lg: 2 } as const;
 const PHOTO_GRID_DEFAULTS = { base: 2, md: 4, lg: 3 } as const;
 type GridMode = "projects" | "photos";
@@ -76,13 +78,22 @@ export function MainGallery({
   };
 
   const currentProjectColumns = Math.min(
-    5,
-    Math.max(2, getDefaultGridColumns("projects", screenWidth) + gridColumnOffsets.projects)
+    MAX_GRID_COLUMNS,
+    Math.max(
+      MIN_GRID_COLUMNS,
+      getDefaultGridColumns("projects", screenWidth) + gridColumnOffsets.projects
+    )
   );
   const currentPhotoColumns = Math.min(
-    5,
-    Math.max(2, getDefaultGridColumns("photos", screenWidth) + gridColumnOffsets.photos)
+    MAX_GRID_COLUMNS,
+    Math.max(
+      MIN_GRID_COLUMNS,
+      getDefaultGridColumns("photos", screenWidth) + gridColumnOffsets.photos
+    )
   );
+  const activeColumns = viewMode === "projects" ? currentProjectColumns : currentPhotoColumns;
+  const atMinColumns = activeColumns <= MIN_GRID_COLUMNS;
+  const atMaxColumns = activeColumns >= MAX_GRID_COLUMNS;
 
   return (
     <>
@@ -109,7 +120,8 @@ export function MainGallery({
             type="button"
             aria-label="Decrease grid columns"
             onClick={() => adjustGridColumns(viewMode, -1)}
-            className="flex h-5 w-5 items-center justify-center  bg-background/60 hover:border-foreground/40"
+            disabled={atMinColumns}
+            className="flex h-5 w-5 items-center justify-center bg-background/60 hover:border-foreground/40 disabled:cursor-not-allowed disabled:opacity-30"
           >
             −
           </button>
@@ -117,7 +129,8 @@ export function MainGallery({
             type="button"
             aria-label="Increase grid columns"
             onClick={() => adjustGridColumns(viewMode, 1)}
-            className="flex h-5 w-5 items-center justify-center  bg-background/60 hover:border-foreground/40"
+            disabled={atMaxColumns}
+            className="flex h-5 w-5 items-center justify-center bg-background/60 hover:border-foreground/40 disabled:cursor-not-allowed disabled:opacity-30"
           >
             +
           </button>
